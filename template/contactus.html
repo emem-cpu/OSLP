@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Online Selling Perfume{% endblock %}
+
+{% block content %}
+<div class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We'd love to hear from you! If you have any questions, comments, or concerns, please don't hesitate to reach out. Our team is dedicated to providing you with the best customer service experience.</p>
+
+    <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:info@onlinesellingperfume.com">info@onlinesellingperfume.com</a></p>
+        <p><strong>Phone:</strong> (096) 421-4567</p>
+        <p><strong>Address:</strong> Gaisano Tabunok, Cebu, Philippines</p>
+        <p><strong>Business Hours:</strong> Monday - Saturday, 9:00 AM - 8:00 PM</p>
+    </div>
+
+    <p style="margin-top: 2em;">You can also reach out to us through social media or visit our store for a personalized fragrance consultation. We're here to help you find your perfect scent!</p>
+    
+    <a href="{{ url_for('shop') }}" class="btn btn-primary" style="margin-top: 2em;">Start Shopping</a>
+</div>
+{% endblock %}

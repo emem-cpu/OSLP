@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Online Selling Perfume{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <div class="login-container">
+        <h2>Login</h2>
+        <form onsubmit="handleLogin(event)">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <a href="#" onclick="alert('Password reset feature coming soon!'); return false;">Forgot Password?</a>
+        <p style="margin-top: 1.5em;">Don't have an account? <a href="{{ url_for('register') }}">Sign Up</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Online Selling Perfume{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <div class="register-container">
+        <h2>Create Account</h2>
+        <form onsubmit="handleRegister(event)">
+            <input type="text" id="name" placeholder="Full Name (optional)">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password (min. 6 characters)" required minlength="6">
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+        <p style="margin-top: 1.5em;">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</div>
+{% endblock %}
+

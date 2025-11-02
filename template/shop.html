@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Shop - Online Selling Perfume{% endblock %}
+
+{% block content %}
+<div class="shop-header">
+    <h2>Our Collection</h2>
+    <p>Discover exquisite fragrances that speak to your soul</p>
+</div>
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product" data-product-id="{{ product.id }}">
+        <div class="product-image-wrapper">
+            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" loading="lazy">
+            {% if product.stock <= 5 and product.stock > 0 %}
+            <span class="stock-badge low-stock">Only {{ product.stock }} left!</span>
+            {% elif product.stock == 0 %}
+            <span class="stock-badge out-of-stock">Out of Stock</span>
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="price">₱{{ "%.2f"|format(product.price) }} / 50ml</p>
+        </div>
+        <div class="product-actions">
+            <div class="quantity">
+                <label for="qty{{ product.id }}">Quantity:</label>
+                <input type="number" id="qty{{ product.id }}" name="qty{{ product.id }}" 
+                       value="1" min="1" max="{{ product.stock }}" 
+                       {% if product.stock == 0 %}disabled{% endif %}>
+            </div>
+            <button class="btn btn-primary btn-add-cart" 
+                    data-product-id="{{ product.id }}"
+                    {% if product.stock == 0 %}disabled style="opacity: 0.5; cursor: not-allowed;"{% endif %}>
+                <span class="btn-text">{% if product.stock == 0 %}Out of Stock{% else %}Add to Cart{% endif %}</span>
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-products">
+    <p>No products available at the moment. Please check back later.</p>
+</div>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add to cart buttons
+    document.querySelectorAll('.btn-add-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.disabled) return;
+            
+            const productId = parseInt(this.dataset.productId);
+            const quantityInput = document.getElementById('qty' + productId);
+            const quantity = parseInt(quantityInput.value) || 1;
+            
+            // Validate quantity
+            const maxStock = parseInt(quantityInput.max) || 999;
+            const finalQuantity = Math.min(Math.max(1, quantity), maxStock);
+            
+            if (quantity !== finalQuantity) {
+                quantityInput.value = finalQuantity;
+                showMessage(`Quantity adjusted to ${finalQuantity} (max available)`, 'success');
+            }
+            
+            // Add to cart
+            addToCart(productId, finalQuantity);
+        });
+    });
+    
+    // Quantity input validation
+    document.querySelectorAll('.quantity input[type="number"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const max = parseInt(this.max) || 999;
+            const min = parseInt(this.min) || 1;
+            let value = parseInt(this.value) || min;
+            
+            if (value > max) {
+                this.value = max;
+                showMessage(`Maximum quantity is ${max}`, 'error');
+            } else if (value < min) {
+                this.value = min;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
